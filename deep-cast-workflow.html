@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Deep Cast · GitHub Actions 워크플로 파일 추가</title>
+<style>
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;max-width:760px;margin:0 auto;padding:20px 18px 60px;line-height:1.65;word-break:keep-all}
+  h1{font-size:20px;margin:8px 0 4px}
+  .sub{opacity:.75;font-size:14px;margin:0 0 18px}
+  .btn{display:block;text-align:center;background:#1f6feb;color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:15px 16px;border-radius:12px;margin:14px 0}
+  .alt{display:inline-block;color:#1f6feb;font-size:15px}
+  ol{padding-left:22px} li{margin:6px 0}
+  pre{white-space:pre;overflow:auto;font-size:11px;line-height:1.45;padding:12px;border:1px solid #8884;border-radius:10px;background:#8881}
+  .note{font-size:13px;opacity:.75}
+</style>
+</head>
+<body>
+<h1>Deep Cast GitHub Actions 워크플로 추가</h1>
+<p class="sub">godnoon-gif/deep-cast 저장소에 <code>.github/workflows/build-aab.yml</code> 파일을 만듭니다.</p>
+<ol>
+  <li><b>GitHub에 로그인된 브라우저</b>에서 아래 버튼을 누르세요. 새 파일 화면에 파일 경로와 내용이 자동으로 채워져 열립니다.</li>
+  <li>화면 아래 <b>Commit changes…</b> 버튼 → 뜨는 창에서 <b>Commit changes</b> 를 누르면 끝입니다.</li>
+  <li>커밋되면 <b>Build Android AAB (Deep Cast)</b> 빌드가 자동으로 시작됩니다. (저장소의 Actions 탭에서 확인)</li>
+</ol>
+<a class="btn" href="https://github.com/godnoon-gif/deep-cast/new/main?filename=.github%2Fworkflows%2Fbuild-aab.yml&amp;value=name%3A%20Build%20Android%20AAB%20%28Deep%20Cast%29%0Aon%3A%0A%20%20workflow_dispatch%3A%0A%20%20push%3A%0A%20%20%20%20branches%3A%20%5B%20main%20%5D%0A%20%20%20%20paths%3A%0A%20%20%20%20%20%20-%20%27www%2F%2A%2A%27%0A%20%20%20%20%20%20-%20%27package.json%27%0A%20%20%20%20%20%20-%20%27capacitor.config.json%27%0A%20%20%20%20%20%20-%20%27scripts%2F%2A%2A%27%0A%20%20%20%20%20%20-%20%27android-assets%2F%2A%2A%27%0A%20%20%20%20%20%20-%20%27monetization%2F%2A%2A%27%0A%20%20%20%20%20%20-%20%27firebase-ranking%2F%2A%2A%27%0A%20%20%20%20%20%20-%20%27.github%2Fworkflows%2Fbuild-aab.yml%27%0Ajobs%3A%0A%20%20build-android%3A%0A%20%20%20%20runs-on%3A%20ubuntu-latest%0A%20%20%20%20permissions%3A%0A%20%20%20%20%20%20contents%3A%20read%0A%20%20%20%20steps%3A%0A%20%20%20%20%20%20-%20uses%3A%20actions%2Fcheckout%40v4%0A%20%20%20%20%20%20-%20uses%3A%20actions%2Fsetup-node%40v4%0A%20%20%20%20%20%20%20%20with%3A%0A%20%20%20%20%20%20%20%20%20%20node-version%3A%20%2722%27%0A%20%20%20%20%20%20-%20uses%3A%20actions%2Fsetup-java%40v4%0A%20%20%20%20%20%20%20%20with%3A%0A%20%20%20%20%20%20%20%20%20%20distribution%3A%20temurin%0A%20%20%20%20%20%20%20%20%20%20java-version%3A%20%2721%27%0A%20%20%20%20%20%20-%20uses%3A%20android-actions%2Fsetup-android%40v3%0A%20%20%20%20%20%20-%20run%3A%20sdkmanager%20--install%20%22platforms%3Bandroid-36%22%20%22build-tools%3B36.0.0%22%20%22platform-tools%22%0A%20%20%20%20%20%20-%20run%3A%20%7C%0A%20%20%20%20%20%20%20%20%20%20if%20%5B%20-f%20package-lock.json%20%5D%3B%20then%0A%20%20%20%20%20%20%20%20%20%20%20%20npm%20ci%0A%20%20%20%20%20%20%20%20%20%20else%0A%20%20%20%20%20%20%20%20%20%20%20%20npm%20install%0A%20%20%20%20%20%20%20%20%20%20fi%0A%0A%20%20%20%20%20%20-%20env%3A%0A%20%20%20%20%20%20%20%20%20%20FIREBASE_PROJECT_ID%3A%20%24%7B%7B%20secrets.FIREBASE_PROJECT_ID%20%7D%7D%0A%20%20%20%20%20%20%20%20%20%20FIREBASE_API_KEY%3A%20%24%7B%7B%20secrets.FIREBASE_API_KEY%20%7D%7D%0A%20%20%20%20%20%20%20%20run%3A%20%7C%0A%20%20%20%20%20%20%20%20%20%20set%20-euo%20pipefail%0A%20%20%20%20%20%20%20%20%20%20rm%20-f%20www%2F%2A.bak%0A%20%20%20%20%20%20%20%20%20%20python3%20monetization%2Fapply-monetization.py%20--target%20www%2Findex.html%20--no-backup%0A%20%20%20%20%20%20%20%20%20%20if%20%5B%20-n%20%22%24%7BFIREBASE_PROJECT_ID%7D%22%20%5D%20%26%26%20%5B%20-n%20%22%24%7BFIREBASE_API_KEY%7D%22%20%5D%3B%20then%0A%20%20%20%20%20%20%20%20%20%20%20%20python3%20firebase-ranking%2Fapply-firebase-ranking.py%20--target%20www%2Findex.html%20--no-backup%20%5C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20--mode%20firebase%20--project-id%20%22%24FIREBASE_PROJECT_ID%22%20--api-key%20%22%24FIREBASE_API_KEY%22%0A%20%20%20%20%20%20%20%20%20%20else%0A%20%20%20%20%20%20%20%20%20%20%20%20echo%20%22%3A%3Anotice%3A%3AFIREBASE_PROJECT_ID%20%2F%20FIREBASE_API_KEY%20secrets%20not%20set%20-%20building%20with%20ranking%20mode%3Dlocal%20%28offline%20board%29%22%0A%20%20%20%20%20%20%20%20%20%20%20%20python3%20firebase-ranking%2Fapply-firebase-ranking.py%20--target%20www%2Findex.html%20--no-backup%20--mode%20local%0A%20%20%20%20%20%20%20%20%20%20fi%0A%20%20%20%20%20%20%20%20%20%20python3%20firebase-ranking%2Fapply-firebase-ranking.py%20--target%20www%2Findex.html%20--check%0A%20%20%20%20%20%20%20%20%20%20rm%20-f%20www%2F%2A.bak%0A%20%20%20%20%20%20%20%20%20%20ls%20-la%20www%0A%0A%20%20%20%20%20%20-%20run%3A%20%7C%0A%20%20%20%20%20%20%20%20%20%20rm%20-f%20www%2F%2A.bak%0A%20%20%20%20%20%20%20%20%20%20if%20%5B%20%21%20-d%20android%20%5D%3B%20then%0A%20%20%20%20%20%20%20%20%20%20%20%20npx%20cap%20add%20android%0A%20%20%20%20%20%20%20%20%20%20fi%0A%20%20%20%20%20%20%20%20%20%20npx%20cap%20sync%20android%0A%0A%20%20%20%20%20%20-%20run%3A%20node%20scripts%2Fpatch-android.mjs%0A%20%20%20%20%20%20-%20env%3A%0A%20%20%20%20%20%20%20%20%20%20KEYSTORE_BASE64%3A%20%24%7B%7B%20secrets.KEYSTORE_BASE64%20%7D%7D%0A%20%20%20%20%20%20%20%20%20%20KEYSTORE_PASSWORD%3A%20%24%7B%7B%20secrets.KEYSTORE_PASSWORD%20%7D%7D%0A%20%20%20%20%20%20%20%20%20%20KEY_ALIAS%3A%20%24%7B%7B%20secrets.KEY_ALIAS%20%7D%7D%0A%20%20%20%20%20%20%20%20%20%20KEY_PASSWORD%3A%20%24%7B%7B%20secrets.KEY_PASSWORD%20%7D%7D%0A%20%20%20%20%20%20%20%20run%3A%20node%20scripts%2Fconfigure-signing.mjs%0A%20%20%20%20%20%20-%20working-directory%3A%20android%0A%20%20%20%20%20%20%20%20run%3A%20%7C%0A%20%20%20%20%20%20%20%20%20%20chmod%20%2Bx%20.%2Fgradlew%0A%20%20%20%20%20%20%20%20%20%20.%2Fgradlew%20bundleRelease%20--no-daemon%20--stacktrace%0A%0A%20%20%20%20%20%20-%20working-directory%3A%20android%0A%20%20%20%20%20%20%20%20run%3A%20.%2Fgradlew%20assembleDebug%20--no-daemon%20--stacktrace%0A%20%20%20%20%20%20-%20env%3A%0A%20%20%20%20%20%20%20%20%20%20KEYSTORE_BASE64%3A%20%24%7B%7B%20secrets.KEYSTORE_BASE64%20%7D%7D%0A%20%20%20%20%20%20%20%20run%3A%20%7C%0A%20%20%20%20%20%20%20%20%20%20AAB%3Dandroid%2Fapp%2Fbuild%2Foutputs%2Fbundle%2Frelease%2Fapp-release.aab%0A%20%20%20%20%20%20%20%20%20%20ls%20-lh%20%22%24AAB%22%0A%20%20%20%20%20%20%20%20%20%20if%20%5B%20-z%20%22%24KEYSTORE_BASE64%22%20%5D%3B%20then%0A%20%20%20%20%20%20%20%20%20%20%20%20mv%20%22%24AAB%22%20android%2Fapp%2Fbuild%2Foutputs%2Fbundle%2Frelease%2Fapp-release-unsigned.aab%0A%20%20%20%20%20%20%20%20%20%20%20%20echo%20%22%3A%3Awarning%3A%3ANo%20KEYSTORE_BASE64%20secret%20%E2%80%94%20uploaded%20AAB%20is%20UNSIGNED%20and%20Play%20Console%20will%20reject%20it.%20Add%20the%204%20signing%20secrets%20and%20re-run.%22%0A%20%20%20%20%20%20%20%20%20%20fi%0A%0A%20%20%20%20%20%20-%20uses%3A%20actions%2Fupload-artifact%40v4%0A%20%20%20%20%20%20%20%20with%3A%0A%20%20%20%20%20%20%20%20%20%20name%3A%20deep-cast-aab%0A%20%20%20%20%20%20%20%20%20%20path%3A%20android%2Fapp%2Fbuild%2Foutputs%2Fbundle%2Frelease%2F%2A.aab%0A%20%20%20%20%20%20%20%20%20%20if-no-files-found%3A%20error%0A%20%20%20%20%20%20-%20uses%3A%20actions%2Fupload-artifact%40v4%0A%20%20%20%20%20%20%20%20with%3A%0A%20%20%20%20%20%20%20%20%20%20name%3A%20deep-cast-debug-apk%0A%20%20%20%20%20%20%20%20%20%20path%3A%20android%2Fapp%2Fbuild%2Foutputs%2Fapk%2Fdebug%2F%2A.apk%0A%20%20%20%20%20%20%20%20%20%20if-no-files-found%3A%20error%0A">GitHub 새 파일 화면 열기 (내용 자동 입력)</a>
+<p class="note">버튼이 내용을 채우지 못하면 아래 코드를 복사해 <a class="alt" href="https://github.com/godnoon-gif/deep-cast/new/main?filename=.github%2Fworkflows%2Fbuild-aab.yml">GitHub 빈 새 파일 화면</a>에 붙여넣고 Commit 하세요.</p>
+<pre>name: Build Android AAB (Deep Cast)
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - &#x27;www/**&#x27;
+      - &#x27;package.json&#x27;
+      - &#x27;capacitor.config.json&#x27;
+      - &#x27;scripts/**&#x27;
+      - &#x27;android-assets/**&#x27;
+      - &#x27;monetization/**&#x27;
+      - &#x27;firebase-ranking/**&#x27;
+      - &#x27;.github/workflows/build-aab.yml&#x27;
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: &#x27;22&#x27;
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: &#x27;21&#x27;
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager --install &quot;platforms;android-36&quot; &quot;build-tools;36.0.0&quot; &quot;platform-tools&quot;
+      - run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - env:
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
+        run: |
+          set -euo pipefail
+          rm -f www/*.bak
+          python3 monetization/apply-monetization.py --target www/index.html --no-backup
+          if [ -n &quot;${FIREBASE_PROJECT_ID}&quot; ] &amp;&amp; [ -n &quot;${FIREBASE_API_KEY}&quot; ]; then
+            python3 firebase-ranking/apply-firebase-ranking.py --target www/index.html --no-backup \
+              --mode firebase --project-id &quot;$FIREBASE_PROJECT_ID&quot; --api-key &quot;$FIREBASE_API_KEY&quot;
+          else
+            echo &quot;::notice::FIREBASE_PROJECT_ID / FIREBASE_API_KEY secrets not set - building with ranking mode=local (offline board)&quot;
+            python3 firebase-ranking/apply-firebase-ranking.py --target www/index.html --no-backup --mode local
+          fi
+          python3 firebase-ranking/apply-firebase-ranking.py --target www/index.html --check
+          rm -f www/*.bak
+          ls -la www
+
+      - run: |
+          rm -f www/*.bak
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - run: node scripts/patch-android.mjs
+      - env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: node scripts/configure-signing.mjs
+      - working-directory: android
+        run: |
+          chmod +x ./gradlew
+          ./gradlew bundleRelease --no-daemon --stacktrace
+
+      - working-directory: android
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
+      - env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          AAB=android/app/build/outputs/bundle/release/app-release.aab
+          ls -lh &quot;$AAB&quot;
+          if [ -z &quot;$KEYSTORE_BASE64&quot; ]; then
+            mv &quot;$AAB&quot; android/app/build/outputs/bundle/release/app-release-unsigned.aab
+            echo &quot;::warning::No KEYSTORE_BASE64 secret — uploaded AAB is UNSIGNED and Play Console will reject it. Add the 4 signing secrets and re-run.&quot;
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deep-cast-aab
+          path: android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deep-cast-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+</pre>
+</body>
+</html>
